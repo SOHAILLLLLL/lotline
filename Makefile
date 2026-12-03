@@ -2,7 +2,7 @@
 API := services/api
 UV := cd $(API) && uv run
 
-.PHONY: help setup db-up api-dev test test-api test-ts lint typecheck schema check
+.PHONY: help setup db-up api-dev mobile mobile-bundle test test-api test-ts lint typecheck schema check
 
 help: ## List commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -22,7 +22,13 @@ test-api: ## Backend tests with coverage gates (needs Postgres)
 	$(UV) pytest --cov
 	$(UV) coverage report --include="traceability/domain/*,common/*" --fail-under=90
 
-test-ts: ## TypeScript package tests
+mobile: ## Run the Expo dev server (needs a dev build on a device/emulator)
+	cd apps/mobile && pnpm start
+
+mobile-bundle: ## Check the mobile JS bundle compiles (no device needed)
+	cd apps/mobile && EXPO_OFFLINE=1 CI=1 npx expo export --platform android --output-dir dist/android
+
+test-ts: ## TypeScript package + mobile app tests
 	pnpm -r test
 
 test: test-api test-ts ## All tests

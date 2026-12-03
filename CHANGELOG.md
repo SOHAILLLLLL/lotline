@@ -4,6 +4,14 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+### Added — M0-10 Expo app shell (`apps/mobile`)
+- Expo SDK 58 + Expo Router app with three screens: phone **setup** (owner/manager registers the device, then their session is discarded), worker **login** (recent workers → PIN, or number pad → PIN; FR-ADM-03 AC4) and **home** (RECEIVE/SHIP shown disabled until M2/M3, switch worker, offline banner).
+- Session service with injected dependencies. Start-up never waits for the network: the stored session shows at once and the access token renews in the background and on every return to the foreground. Refresh tokens rotate, sign-out renews first so the server-side revoke works, and the phone resets when the server revokes it. Every request times out after 8 s (a stalled connection counts as offline).
+- Device secret and worker refresh token in the OS keystore only; profile and recent workers in Expo SQLite via Drizzle with generated migrations.
+- Glove-first design tokens (targets ≥ 56/64/76 dp, body text ≥ 18 sp, WCAG AAA contrast on every text pair), tested.
+- i18next with typed keys; ESLint fails on hard-coded JSX text (Law C-7); a test keeps every language's keys and placeholders in sync.
+- Tests: 97 Jest tests including real SQLite (node:sqlite + the app's migrations), session paths through the real typed API client, and screens rendered in Expo Router's in-memory router. CI also compiles the Android bundle with Metro.
+
 ### Added — M0 foundations
 - **Backend** (`services/api`, Django 5.2 + DRF + PostgreSQL 16):
   - Owner sign-up creating organization, facility and owner role; facility profile with full FSMA "location description" validation (FR-ADM-01).

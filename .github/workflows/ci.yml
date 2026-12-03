@@ -64,7 +64,13 @@ jobs:
         run: pnpm -r lint
       - name: Types
         run: pnpm -r typecheck
-      - name: Tests (shared vectors, client)
+      - name: Tests (shared vectors, client, mobile app)
         run: pnpm -r test
+      - name: Mobile bundle compiles (Metro, Android)
+        working-directory: apps/mobile
+        run: npx expo export --platform android --output-dir dist/android
+        env:
+          EXPO_OFFLINE: "1"
+          CI: "1"
       - name: Generated API types match openapi.yaml
         run: pnpm --filter @lotline/contracts check:generated

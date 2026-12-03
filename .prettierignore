@@ -4,3 +4,6 @@ packages/contracts/src/schema.d.ts
 services/
 docs/
 *.md
+apps/mobile/drizzle/
+apps/mobile/dist/
+apps/mobile/.expo/

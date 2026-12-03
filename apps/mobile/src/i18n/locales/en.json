@@ -1,0 +1,51 @@
+{
+  "common": {
+    "appName": "LotLine",
+    "back": "Back",
+    "retry": "Try again",
+    "loading": "Loading…",
+    "noConnection": "No signal. Step out of the cooler and try again.",
+    "unexpectedError": "Something went wrong. Try again, or ask your manager.",
+    "throttled": "Too many tries. Wait a minute, then try again.",
+    "databaseError": "This phone's storage could not be opened. Restart the app; if it keeps happening, call support.",
+    "startupFailed": "LotLine could not start. Try again; if it keeps happening, call support."
+  },
+  "setup": {
+    "title": "Set up this phone",
+    "intro": "A manager or owner signs in once to connect this phone to your warehouse.",
+    "email": "Email",
+    "password": "Password",
+    "deviceLabel": "Phone name (for example: Dock phone 1)",
+    "submit": "Connect this phone",
+    "chooseFacility": "Which warehouse is this phone for?",
+    "invalidCredentials": "Email or password is wrong.",
+    "notAllowed": "Only an owner or manager can set up a phone.",
+    "revoked": "This phone was disconnected. A manager needs to set it up again.",
+    "deviceLabelHint": "Shown to your manager in the device list."
+  },
+  "login": {
+    "title": "Who is working?",
+    "someoneElse": "Someone else",
+    "enterPhone": "Enter your phone number",
+    "enterPin": "Enter your PIN",
+    "pinFor": "PIN for {{name}}",
+    "signIn": "Sign in",
+    "invalidCredentials": "Phone number or PIN is wrong.",
+    "pinLocked": "Too many wrong PINs. Try again in {{minutes}} min, or ask your manager to reset it.",
+    "deviceNotRegistered": "This phone is no longer connected. Ask a manager to set it up again.",
+    "pinProgress": "{{count}} of {{total}} PIN digits entered"
+  },
+  "keypad": {
+    "delete": "Delete",
+    "digit": "Digit {{digit}}"
+  },
+  "home": {
+    "greeting": "Hi, {{name}}",
+    "facilityDevice": "{{facility}} · Phone {{code}}",
+    "receive": "RECEIVE",
+    "ship": "SHIP",
+    "comingSoon": "Scanning comes in the next update.",
+    "switchWorker": "Switch worker",
+    "offline": "Offline. Your work is saved on this phone."
+  }
+}

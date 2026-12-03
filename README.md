@@ -34,6 +34,7 @@ lotline/
 ├── CHANGELOG.md
 ├── Makefile                      ← developer commands (`make help`)
 ├── services/api/                 ← Django + DRF backend
+├── apps/mobile/                  ← Expo dock app (phone setup, worker PIN login)
 ├── packages/domain-ts/           ← TLC normalization + GS1 parser (TypeScript)
 ├── packages/contracts/           ← openapi.yaml, generated types, typed client, test vectors
 └── docs/
@@ -87,12 +88,12 @@ make api-dev                  # migrate + API on http://localhost:8000/api/v1/he
 make check                    # everything CI runs: lint, types, tests, drift checks
 ```
 
-Code layout: `services/api` (Django API) · `packages/domain-ts` (shared domain rules for the phone) · `packages/contracts` (OpenAPI schema, generated types, typed client, shared test vectors). `apps/mobile` and `apps/web` come next. See `CHANGELOG.md`.
+Code layout: `services/api` (Django API) · `apps/mobile` (Expo dock app, see its README) · `packages/domain-ts` (shared domain rules for the phone) · `packages/contracts` (OpenAPI schema, generated types, typed client, shared test vectors). `apps/web` comes next. See `CHANGELOG.md`.
 
 ## Status
 
 | Item | State |
 |------|-------|
-| Current SDLC phase | **Phase 3 — M0 foundations** (backend done; Expo + web shells next). Phase 0–2 validation items still open |
+| Current SDLC phase | **Phase 3 — M0 foundations** (backend + Expo app shell done; web dashboard shell next). Phase 0–2 validation items still open |
 | Code | API: auth (owner + device-bound worker PIN), facility, members, devices, audit log; shared TLC/GS1 rules in Python + TS |
 | Blocking open questions | See [`docs/08-risks/risks-assumptions-open-questions.md`](docs/08-risks/risks-assumptions-open-questions.md), items marked **BLOCKER** |
