@@ -1,0 +1,30 @@
+# Local development stack (M0-02). Redis, MinIO and the Celery worker are added when the
+# first feature needs them (M2 photos, M5 exports) — Law D-3.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: lotline
+      POSTGRES_PASSWORD: lotline
+      POSTGRES_DB: lotline
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lotline"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: services/api
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      DJANGO_SECRET_KEY: local-docker-dev-key-not-for-production-0123456789abcdefghij
+      DJANGO_DEBUG: "true"
+      DATABASE_URL: postgres://lotline:lotline@db:5432/lotline
+    ports: ["8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

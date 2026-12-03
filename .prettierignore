@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+packages/contracts/openapi.yaml
+packages/contracts/src/schema.d.ts
+services/
+docs/
+*.md

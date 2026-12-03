@@ -16,7 +16,7 @@ The stack serves three non-negotiable warehouse realities:
 | Local secure storage | expo-secure-store | Session tokens, device key | — |
 | Mobile state/UI | React Navigation, Zustand (UI state), TanStack Query (online calls) | Small, well-known | — |
 | Web dashboard | **React + Vite + TypeScript + Tailwind CSS**, TanStack Query + TanStack Table | Fast desktop UI for search, trace and export | Component library: shadcn/ui (Radix) for accessible primitives |
-| Backend API | **Django 5 + Django REST Framework**, Python 3.12 | Strong relational modelling; **built-in admin** for onboarding/support; mature auth; Python data libs for export | **ADR-002** (FastAPI considered) |
+| Backend API | **Django 5.2 LTS + Django REST Framework**, Python ≥ 3.12 (CI runs 3.12) | Strong relational modelling; **built-in admin** for onboarding/support; mature auth; Python data libs for export | **ADR-002** (FastAPI considered) |
 | Background jobs | Celery + Redis (or Django-Q2) | Async exports, photo processing, LLM fallback calls, emails | Keep job count minimal |
 | Spreadsheet generation | **openpyxl** (XLSX, streaming write-only mode) + Python `csv` | Exact control of columns and formatting; deterministic | pandas optional and not required |
 | PDF (Traceability Plan) | WeasyPrint (HTML → PDF) | Templated, reviewable | P1 |

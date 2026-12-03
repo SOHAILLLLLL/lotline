@@ -9,12 +9,21 @@
 - Times: ISO-8601 UTC (`2026-10-03T14:22:05Z`).
 - Idempotency: sync push uses `client_event_id` / `client_batch_id`. Other POSTs accept an `Idempotency-Key` header.
 
+## Health & schema
+| Method | Path | Auth | Purpose |
+|---|---|---|---|
+| GET | `/health` | public | `{"status":"ok","database":"ok"}`; 503 if the DB is down. Exempt from HTTPS redirect |
+| GET | `/schema` | authenticated | OpenAPI 3 document (the committed copy is `packages/contracts/openapi.yaml`) |
+
 ## Auth
+Token claims: `fid` (facility), `did` (device, required for dock workers), `role` (informational; the server re-reads the role and membership on every request, so deactivation and revocation take effect immediately). Access tokens last 15 min; refresh tokens last 30 days and rotate, and old ones are blacklisted. Public auth endpoints, including `/auth/refresh`, are rate-limited (`LOTLINE_AUTH_THROTTLE`, default 10/min). Limits are counted in a shared database cache and per client IP; `LOTLINE_NUM_PROXIES` says how many proxy hops of `X-Forwarded-For` to trust (0 = ignore the header).
+
 | Method | Path | Role | Purpose |
 |---|---|---|---|
-| POST | `/auth/owner/login` | public | email + password → tokens |
-| POST | `/auth/device/register` | owner/manager (on the device) or invite code | Register a device → `device_id`, `short_code` |
-| POST | `/auth/worker/login` | registered device | phone + PIN → tokens bound to the device |
+| POST | `/auth/owner/signup` | public | FR-ADM-01: `{full_name, email, password, organization_name, facility:{…}}` → 201 tokens; creates user + organization + facility + owner role |
+| POST | `/auth/owner/login` | public | email + password (+ `facility_id` if the user has several) → tokens. Owners and managers only |
+| POST | `/auth/device/register` | owner/manager (on the device) | `{label, platform, app_version?}` → `device_id`, `short_code`, `device_secret` (**shown once**; store in secure storage). Invite-code registration: later |
+| POST | `/auth/worker/login` | registered device | `{device_id, device_secret, phone, pin}` → tokens bound to the device. 5 wrong PINs → `403 pin_locked` for 5 min (`details.retry_after_seconds`) |
 | POST | `/auth/refresh` | any | refresh token |
 | POST | `/auth/logout` | any | revoke |
 
@@ -22,8 +31,12 @@
 | Method | Path | Role |
 |---|---|---|
 | GET/PATCH | `/facility` | owner (PATCH), manager (GET) |
-| GET/POST | `/users` · PATCH `/users/{id}` (deactivate, role) | owner/manager |
-| GET | `/devices` · POST `/devices/{id}/revoke` | owner/manager |
+| GET/POST | `/users` (POST: `{full_name, role: dock_worker\|manager, phone?, pin?, email?, password?}`; returns `initial_pin` once if LotLine generated it) | owner/manager. Only the owner can create managers |
+| PATCH | `/users/{user_id}` `{role?, is_active?}` (per-facility deactivation) | owner/manager; nobody can change their own access or the owner |
+| POST | `/users/{user_id}/reset-pin` `{pin?}` → `{initial_pin}`; clears lockout | owner/manager |
+| GET | `/devices` · POST `/devices/{device_id}/revoke` | owner/manager |
+
+Objects from another facility return **404**, never 403 (no existence leak).
 
 ## Reference data
 | Method | Path | Notes |

@@ -1,0 +1,21 @@
+{
+  "name": "@lotline/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "generate": "openapi-typescript openapi.yaml -o src/schema.d.ts",
+    "check:generated": "openapi-typescript openapi.yaml -o .schema.check.d.ts && diff -q .schema.check.d.ts src/schema.d.ts && rm .schema.check.d.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.14.1"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0"
+  }
+}

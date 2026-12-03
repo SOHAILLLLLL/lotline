@@ -15,21 +15,23 @@ Milestones are vertical slices. Durations are estimates for 1–2 engineers plus
 | **M6** | Pilot hardening | Chaos and perf campaigns, LLM OCR fallback (flagged), label printing, Traceability Plan draft, entitlements, observability, deploy | FR-SCAN-04, FR-TLC-02, FR-PLAN-01, FR-BIL-01, FR-EXP-06, FR-SHP-06, FR-DSH-05 | M5 |
 | Post-MVP | Growth | QuickBooks Online sync, Spanish UI, multi-site + transfers, recall simulator, Transformation CTE, supplier ASN import | P2 list | Pilot learnings |
 
-## Backlog — M0/M1 stories (ready for implementation once Phase 2 exits)
+## Backlog — M0/M1 stories
 
-| ID | Story | Req | Notes |
+**M0 status (2026-12-03):** backend foundations done; mobile and web shells pending. ✅ done · 🟡 partial · ⬜ not started.
+
+| ID | Story | Req | Status / notes |
 |---|---|---|---|
-| M0-01 | Create the monorepo (pnpm + uv), lint/format/type configs, pre-commit, GitHub Actions CI | NFR-MAINT-01 | Laws D-1, D-2 |
-| M0-02 | docker-compose: Postgres 16, Redis, MinIO, api, worker | — | |
-| M0-03 | Django project + apps skeleton; settings by env; health endpoint | — | |
-| M0-04 | Org/facility/user/role/device models + migrations + admin | FR-ADM-01, -04 | |
-| M0-05 | Owner auth (email+password, JWT) + facility setup API + web wizard | FR-ADM-01 | |
-| M0-06 | Device registration + worker phone+PIN login (Argon2id, lockout) | FR-ADM-03 | Tests for lockout |
-| M0-07 | Facility-scoped manager + middleware + cross-tenant tests | NFR-SEC-02, Law B-7 | |
-| M0-08 | Append-only DB triggers + privileges for compliance tables (empty tables ok) | FR-COR-01 AC1, ADR-005 | Trigger tests |
-| M0-09 | OpenAPI generation + TS client package + contract test in CI | — | |
-| M0-10 | Expo app shell: i18n, theme tokens (glove sizes), navigation, PIN screen, SQLite + Drizzle setup | NFR-UX-01, NFR-I18N-01 | Dev build |
-| M0-11 | Shared test vectors (`tlc.json`, `gs1.json`) + TS & Python normalizer/parser passing them | Law B-3 | Property tests |
+| M0-01 | Monorepo (pnpm + uv), lint/format/type configs, pre-commit, GitHub Actions CI | NFR-MAINT-01 | ✅ `Makefile`, `.github/workflows/ci.yml`, `.pre-commit-config.yaml` |
+| M0-02 | docker-compose for local dev | — | 🟡 Postgres + API only. Redis, MinIO and the worker are added with their first feature (M2 photos, M5 exports), per Law D-3. Image build not yet verified (no Docker daemon in the build session) |
+| M0-03 | Django project + apps skeleton; settings by env; health endpoint | — | ✅ `GET /api/v1/health` |
+| M0-04 | Org/facility/user/role/device models + migrations + admin | FR-ADM-01, -04 | ✅ |
+| M0-05 | Owner auth (email+password, JWT) + facility setup API + web wizard | FR-ADM-01 | 🟡 API ✅ (signup, login, refresh/rotate, logout, facility GET/PATCH). **Web wizard ⬜** (needs `apps/web`) |
+| M0-06 | Device registration + worker phone+PIN login (Argon2id, lockout) | FR-ADM-03 | ✅ including PIN reset, per-facility deactivation, device revoke |
+| M0-07 | Facility-scoped manager + middleware + cross-tenant tests | NFR-SEC-02, Law B-7 | ✅ app layer. Postgres RLS ⬜ (ADR-006) |
+| M0-08 | Append-only DB triggers + privileges for compliance tables | FR-COR-01 AC1, ADR-005 | 🟡 trigger helper + `audit_log` enforced and tested. Applied to CTE tables when they arrive (M2). DB-role privileges ⬜ (infra) |
+| M0-09 | OpenAPI generation + TS client package + contract test in CI | — | ✅ `packages/contracts` (openapi.yaml → types → typed client); drift checks for both |
+| M0-10 | Expo app shell: i18n, theme tokens (glove sizes), navigation, PIN screen, SQLite + Drizzle | NFR-UX-01, NFR-I18N-01 | ⬜ next |
+| M0-11 | Shared test vectors + TS & Python normalizer/parser | Law B-3 | ✅ `packages/contracts/test-vectors`, `packages/domain-ts`, `services/api/traceability/domain`; spec in `domain-rules.md` |
 | M1-01 | Partner + location CRUD API/web | FR-ADM-02, -05 | |
 | M1-02 | Product + FTL category + aliases CRUD | FR-ADM-02 | FTL enum from regulatory doc |
 | M1-03 | CSV import (mapping, preview, row errors, idempotent re-import) | FR-ADM-02 | QuickBooks sample files |

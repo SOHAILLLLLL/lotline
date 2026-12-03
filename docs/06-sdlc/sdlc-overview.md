@@ -15,7 +15,7 @@ LotLine follows a **gated, iterative SDLC**. The phases run in order for the MVP
 | 0 Planning | [phase-0-planning.md](phase-0-planning.md) | Vision, problem, personas, market, business model, risks | Problem validated with ≥ 5 wholesaler interviews; BLOCKER questions owned | **Docs done; interviews pending** |
 | 1 Requirements | [phase-1-requirements.md](phase-1-requirements.md) | PRD, NFRs, out-of-scope, regulatory verification | Regulatory **[VERIFY]** items resolved; FDA template reconciled; PRD signed off | **Drafted** |
 | 2 Design | [phase-2-design.md](phase-2-design.md) | UX wireframes/prototype, architecture, data model, API, ADRs, test strategy | Design review passed; dock usability test on prototype (n ≥ 5) | Drafted (arch); UX pending |
-| 3 Implementation | [phase-3-implementation.md](phase-3-implementation.md) | Code per milestone, tests, docs | Each story meets the Definition of Done | Not started |
+| 3 Implementation | [phase-3-implementation.md](phase-3-implementation.md) | Code per milestone, tests, docs | Each story meets the Definition of Done | **M0 in progress** (backend done) |
 | 4 Testing | [phase-4-testing.md](phase-4-testing.md) | Test runs, field test, mock audit, security review | All P0 ACs pass; zero data-loss chaos tests; mock audit 100 % | Not started |
 | 5 Deployment | [phase-5-deployment.md](phase-5-deployment.md) | Prod infra, store releases, pilot onboarding | Deploy checklist green; rollback tested | Not started |
 | 6 Maintenance | [phase-6-maintenance.md](phase-6-maintenance.md) | Monitoring, incidents, feedback loop, tech-debt | Ongoing | — |
@@ -32,3 +32,4 @@ Cross-cutting: [skills-matrix.md](skills-matrix.md) (which skill to use for whic
 | Date | Change | By |
 |---|---|---|
 | 2026-12-03 | Initial knowledge base created from pitch transcript | Agent |
+| 2026-12-03 | M0 started at the founder's request **before the Phase 2 exit gate** (usability test, spikes S1–S3). Allowed because M0 stories carry no [VERIFY]/BLOCKER items. Phase 2 work still has to finish before M2 | Agent |

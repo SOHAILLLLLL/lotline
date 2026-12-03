@@ -1,0 +1,167 @@
+{
+  "description": "TLC normalization vectors. Spec: docs/05-architecture/domain-rules.md#tlc-normalization. Both services/api (Python) and packages/domain-ts (TypeScript) must pass every case.",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain",
+      "input": "A882",
+      "expected": {
+        "normalized": "A882"
+      }
+    },
+    {
+      "name": "trims spaces",
+      "input": "  A882 ",
+      "expected": {
+        "normalized": "A882"
+      }
+    },
+    {
+      "name": "ascii uppercase",
+      "input": "a882",
+      "expected": {
+        "normalized": "A882"
+      }
+    },
+    {
+      "name": "leading zeros preserved",
+      "input": "000123",
+      "expected": {
+        "normalized": "000123"
+      }
+    },
+    {
+      "name": "hyphen preserved (no fuzzy matching)",
+      "input": "A-882",
+      "expected": {
+        "normalized": "A-882"
+      }
+    },
+    {
+      "name": "letter O and zero stay distinct",
+      "input": "o0O",
+      "expected": {
+        "normalized": "O0O"
+      }
+    },
+    {
+      "name": "internal whitespace collapsed",
+      "input": "A   882",
+      "expected": {
+        "normalized": "A 882"
+      }
+    },
+    {
+      "name": "tab becomes space",
+      "input": "A\t882",
+      "expected": {
+        "normalized": "A 882"
+      }
+    },
+    {
+      "name": "newline becomes space",
+      "input": "A\r\n882",
+      "expected": {
+        "normalized": "A 882"
+      }
+    },
+    {
+      "name": "no-break space becomes space",
+      "input": "lot\u00a0123",
+      "expected": {
+        "normalized": "LOT 123"
+      }
+    },
+    {
+      "name": "GS1 (10) prefix stripped",
+      "input": "(10)A882",
+      "expected": {
+        "normalized": "A882"
+      }
+    },
+    {
+      "name": "GS1 (10) prefix with space and lowercase",
+      "input": " (10) a882",
+      "expected": {
+        "normalized": "A882"
+      }
+    },
+    {
+      "name": "other AI prefixes are not stripped",
+      "input": "(21)A882",
+      "expected": {
+        "normalized": "(21)A882"
+      }
+    },
+    {
+      "name": "FNC1/GS control removed",
+      "input": "A882\u001d",
+      "expected": {
+        "normalized": "A882"
+      }
+    },
+    {
+      "name": "other control chars removed",
+      "input": "A8\u000082\u007f",
+      "expected": {
+        "normalized": "A882"
+      }
+    },
+    {
+      "name": "non-ASCII letters not case-folded",
+      "input": "\u00f1-lote",
+      "expected": {
+        "normalized": "\u00f1-LOTE"
+      }
+    },
+    {
+      "name": "NFC composition",
+      "input": "e\u0301-1",
+      "expected": {
+        "normalized": "\u00e9-1"
+      }
+    },
+    {
+      "name": "astral chars count as one character",
+      "input": "\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f",
+      "expected": {
+        "normalized": "\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f\ud83d\udc1f"
+      }
+    },
+    {
+      "name": "exactly 100 characters is allowed",
+      "input": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "expected": {
+        "normalized": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "expected": {
+        "error": "EMPTY_TLC"
+      }
+    },
+    {
+      "name": "whitespace only",
+      "input": " \t ",
+      "expected": {
+        "error": "EMPTY_TLC"
+      }
+    },
+    {
+      "name": "prefix only",
+      "input": "(10)",
+      "expected": {
+        "error": "EMPTY_TLC"
+      }
+    },
+    {
+      "name": "too long",
+      "input": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "expected": {
+        "error": "TLC_TOO_LONG"
+      }
+    }
+  ]
+}

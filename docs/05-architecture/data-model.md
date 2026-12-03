@@ -42,9 +42,9 @@ audit_log (global, append-only)
 | created_at | timestamptz | |
 
 ### user / user_facility_role / device
-- `user`: `id, full_name, email (nullable for workers), phone, password_hash (owners), pin_hash (workers, Argon2id), is_active, created_at`
-- `user_facility_role`: `user_id, facility_id, role (owner|manager|dock_worker)`; unique (user, facility)
-- `device`: `id, facility_id, short_code (unique per facility, 2–3 chars), platform, app_version, registered_by, last_seen_at, last_sync_at, revoked_at`
+- `user`: `id, full_name, email (unique, nullable for workers), phone (E.164, unique, nullable), password (owners/managers; unusable for workers), pin_hash (workers, Argon2id), failed_pin_attempts, pin_locked_until, is_active, is_staff, created_at`; check: email or phone present
+- `user_facility_role`: `id, user_id, facility_id, role (owner|manager|dock_worker), is_active (per-facility deactivation), created_at`; unique (user, facility)
+- `device`: `id, facility_id, short_code (unique per facility, 3 chars from an alphabet without I/O/0/1), label, platform, app_version, secret_hash (SHA-256 of a 256-bit secret), registered_by, last_seen_at, revoked_at, revoked_by, created_at`. `last_sync_at` arrives with sync (M1)
 
 ### partner / partner_location
 - `partner`: `id, facility_id, name, type (supplier|customer|both), external_ref (QuickBooks name/id), is_active`
@@ -114,8 +114,8 @@ Unique: (`facility_id`, `tlc_normalized`, `product_id`, `tlc_source_location_id`
 ### export_job
 `id, facility_id, requested_by, filter_json, format (xlsx|csv), status, row_count, file_object_id, data_sha256, started_at, finished_at, error`
 
-### audit_log (append-only)
-`id, at, actor_user_id, actor_device_id, facility_id, action, target_type, target_id, metadata_json, ip`
+### audit_log (append-only — implemented in M0)
+`id, at, actor_user_id, actor_device_id, facility_id, action, target_type, target_id, metadata_json, ip`. The IDs are plain UUIDs, not foreign keys, so nothing can cascade into the log. The table is enforced append-only by `common.db.make_append_only()` (triggers on UPDATE/DELETE/TRUNCATE). Reuse that helper for every compliance table.
 
 ## 3. Invariants (each must have a test)
 1. `cte_event` rows are never updated or deleted (DB trigger test).

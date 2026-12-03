@@ -1,0 +1,366 @@
+{
+  "description": "GS1 element-string parsing vectors. Spec: docs/05-architecture/domain-rules.md#gs1-parsing. Dates are returned raw (YYMMDD).",
+  "version": 1,
+  "cases": [
+    {
+      "name": "human-readable GTIN + lot + pack date",
+      "input": "(01)10614141000415(10)A882(13)261001",
+      "expected": {
+        "elements": [
+          {
+            "ai": "01",
+            "value": "10614141000415"
+          },
+          {
+            "ai": "10",
+            "value": "A882"
+          },
+          {
+            "ai": "13",
+            "value": "261001"
+          }
+        ],
+        "gtin": "10614141000415",
+        "lot": "A882",
+        "pack_date": "261001",
+        "best_before": null,
+        "expiry": null,
+        "count": null,
+        "serial": null,
+        "sscc": null
+      }
+    },
+    {
+      "name": "raw with symbology id and FNC1 after variable lot",
+      "input": "]C1011061414100041510A882\u001d13261001",
+      "expected": {
+        "elements": [
+          {
+            "ai": "01",
+            "value": "10614141000415"
+          },
+          {
+            "ai": "10",
+            "value": "A882"
+          },
+          {
+            "ai": "13",
+            "value": "261001"
+          }
+        ],
+        "gtin": "10614141000415",
+        "lot": "A882",
+        "pack_date": "261001",
+        "best_before": null,
+        "expiry": null,
+        "count": null,
+        "serial": null,
+        "sscc": null
+      }
+    },
+    {
+      "name": "raw lot as last field needs no FNC1",
+      "input": "01006141410000121726123110LOT-77",
+      "expected": {
+        "elements": [
+          {
+            "ai": "01",
+            "value": "00614141000012"
+          },
+          {
+            "ai": "17",
+            "value": "261231"
+          },
+          {
+            "ai": "10",
+            "value": "LOT-77"
+          }
+        ],
+        "gtin": "00614141000012",
+        "lot": "LOT-77",
+        "pack_date": null,
+        "best_before": null,
+        "expiry": "261231",
+        "count": null,
+        "serial": null,
+        "sscc": null
+      }
+    },
+    {
+      "name": "trailing FNC1 tolerated",
+      "input": "10ABC\u001d",
+      "expected": {
+        "elements": [
+          {
+            "ai": "10",
+            "value": "ABC"
+          }
+        ],
+        "gtin": null,
+        "lot": "ABC",
+        "pack_date": null,
+        "best_before": null,
+        "expiry": null,
+        "count": null,
+        "serial": null,
+        "sscc": null
+      }
+    },
+    {
+      "name": "weight and count",
+      "input": "(01)10034567890122(3102)001250(37)24(10)B12",
+      "expected": {
+        "elements": [
+          {
+            "ai": "01",
+            "value": "10034567890122"
+          },
+          {
+            "ai": "3102",
+            "value": "001250"
+          },
+          {
+            "ai": "37",
+            "value": "24"
+          },
+          {
+            "ai": "10",
+            "value": "B12"
+          }
+        ],
+        "gtin": "10034567890122",
+        "lot": "B12",
+        "pack_date": null,
+        "best_before": null,
+        "expiry": null,
+        "count": "24",
+        "serial": null,
+        "sscc": null
+      }
+    },
+    {
+      "name": "weight and count raw",
+      "input": "011003456789012231020012503724\u001d10B12",
+      "expected": {
+        "elements": [
+          {
+            "ai": "01",
+            "value": "10034567890122"
+          },
+          {
+            "ai": "3102",
+            "value": "001250"
+          },
+          {
+            "ai": "37",
+            "value": "24"
+          },
+          {
+            "ai": "10",
+            "value": "B12"
+          }
+        ],
+        "gtin": "10034567890122",
+        "lot": "B12",
+        "pack_date": null,
+        "best_before": null,
+        "expiry": null,
+        "count": "24",
+        "serial": null,
+        "sscc": null
+      }
+    },
+    {
+      "name": "sscc pallet label",
+      "input": "(00)006141411234567890",
+      "expected": {
+        "elements": [
+          {
+            "ai": "00",
+            "value": "006141411234567890"
+          }
+        ],
+        "gtin": null,
+        "lot": null,
+        "pack_date": null,
+        "best_before": null,
+        "expiry": null,
+        "count": null,
+        "serial": null,
+        "sscc": "006141411234567890"
+      }
+    },
+    {
+      "name": "serial and best before",
+      "input": "(15)270115(21)SN-1",
+      "expected": {
+        "elements": [
+          {
+            "ai": "15",
+            "value": "270115"
+          },
+          {
+            "ai": "21",
+            "value": "SN-1"
+          }
+        ],
+        "gtin": null,
+        "lot": null,
+        "pack_date": null,
+        "best_before": "270115",
+        "expiry": null,
+        "count": null,
+        "serial": "SN-1",
+        "sscc": null
+      }
+    },
+    {
+      "name": "lot case preserved (parser does not normalize)",
+      "input": "(10)abc",
+      "expected": {
+        "elements": [
+          {
+            "ai": "10",
+            "value": "abc"
+          }
+        ],
+        "gtin": null,
+        "lot": "abc",
+        "pack_date": null,
+        "best_before": null,
+        "expiry": null,
+        "count": null,
+        "serial": null,
+        "sscc": null
+      }
+    },
+    {
+      "name": "bad GTIN check digit",
+      "input": "(01)10614141000416(10)A1",
+      "expected": {
+        "error": "BAD_CHECK_DIGIT",
+        "ai": "01"
+      }
+    },
+    {
+      "name": "unsupported AI",
+      "input": "(240)ABC",
+      "expected": {
+        "error": "UNSUPPORTED_AI",
+        "ai": "240"
+      }
+    },
+    {
+      "name": "raw unsupported AI after a lot",
+      "input": "10ABC\u001d240XYZ",
+      "expected": {
+        "error": "UNSUPPORTED_AI",
+        "ai": "240"
+      }
+    },
+    {
+      "name": "raw garbage after a lot",
+      "input": "10ABC\u001dXYZ",
+      "expected": {
+        "error": "NOT_GS1",
+        "ai": null
+      }
+    },
+    {
+      "name": "fixed field too short",
+      "input": "(13)2610",
+      "expected": {
+        "error": "BAD_LENGTH",
+        "ai": "13"
+      }
+    },
+    {
+      "name": "raw truncated fixed field",
+      "input": "0110614141",
+      "expected": {
+        "error": "BAD_LENGTH",
+        "ai": "01"
+      }
+    },
+    {
+      "name": "lot longer than 20",
+      "input": "(10)AAAAAAAAAAAAAAAAAAAAA",
+      "expected": {
+        "error": "BAD_LENGTH",
+        "ai": "10"
+      }
+    },
+    {
+      "name": "empty lot",
+      "input": "(10)",
+      "expected": {
+        "error": "BAD_LENGTH",
+        "ai": "10"
+      }
+    },
+    {
+      "name": "numeric field with letters",
+      "input": "(13)26AB01",
+      "expected": {
+        "error": "NOT_NUMERIC",
+        "ai": "13"
+      }
+    },
+    {
+      "name": "space not allowed in GS1 lot",
+      "input": "(10)A 1",
+      "expected": {
+        "error": "INVALID_CHARACTER",
+        "ai": "10"
+      }
+    },
+    {
+      "name": "trailing newline after a lot is rejected",
+      "input": "(10)ABC\n",
+      "expected": {
+        "error": "INVALID_CHARACTER",
+        "ai": "10"
+      }
+    },
+    {
+      "name": "trailing newline after a count is rejected",
+      "input": "(37)24\n",
+      "expected": {
+        "error": "NOT_NUMERIC",
+        "ai": "37"
+      }
+    },
+    {
+      "name": "duplicate AI",
+      "input": "(10)A(10)B",
+      "expected": {
+        "error": "DUPLICATE_AI",
+        "ai": "10"
+      }
+    },
+    {
+      "name": "empty input",
+      "input": "",
+      "expected": {
+        "error": "NOT_GS1",
+        "ai": null
+      }
+    },
+    {
+      "name": "plain text label",
+      "input": "HELLO",
+      "expected": {
+        "error": "NOT_GS1",
+        "ai": null
+      }
+    },
+    {
+      "name": "malformed parentheses",
+      "input": "(10A882",
+      "expected": {
+        "error": "NOT_GS1",
+        "ai": null
+      }
+    }
+  ]
+}

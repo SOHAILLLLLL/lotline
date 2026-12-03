@@ -1,0 +1,28 @@
+# Optional local hooks (CI enforces the same checks). Install: `pre-commit install`.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-format
+        name: ruff format
+        entry: bash -c 'cd services/api && uv run ruff format --check .'
+        language: system
+        files: ^services/api/.*\.py$
+        pass_filenames: false
+      - id: ruff-check
+        name: ruff check
+        entry: bash -c 'cd services/api && uv run ruff check .'
+        language: system
+        files: ^services/api/.*\.py$
+        pass_filenames: false
+      - id: prettier
+        name: prettier
+        entry: pnpm exec prettier --check
+        language: system
+        files: \.(ts|tsx|js|json|ya?ml)$
+        exclude: ^(services/|packages/contracts/(openapi\.yaml|src/schema\.d\.ts)$|pnpm-lock\.yaml$)
+      - id: no-secrets-in-env
+        name: block committed .env files
+        entry: bash -c 'echo ".env files must not be committed (Law F-1)"; exit 1'
+        language: system
+        files: (^|/)\.env(\..*)?$
+        exclude: \.env\.example$
