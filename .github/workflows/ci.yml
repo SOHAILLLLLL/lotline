@@ -66,6 +66,8 @@ jobs:
         run: pnpm -r typecheck
       - name: Tests (shared vectors, client, mobile app)
         run: pnpm -r test
+      - name: Dashboard production build (with CSP)
+        run: pnpm --filter @lotline/web build
       - name: Mobile bundle compiles (Metro, Android)
         working-directory: apps/mobile
         run: npx expo export --platform android --output-dir dist/android

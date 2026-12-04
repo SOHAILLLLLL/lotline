@@ -10,6 +10,7 @@ export type { components, paths };
 export type Schemas = components["schemas"];
 export type TokenPair = Schemas["TokenPair"];
 export type ApiErrorBody = { error: { code: string; message: string; details: unknown } };
+export { type ApiError, fieldErrors, readApiError } from "./errors";
 
 export interface LotLineClientOptions {
   baseUrl: string;

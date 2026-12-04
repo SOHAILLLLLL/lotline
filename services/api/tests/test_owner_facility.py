@@ -119,6 +119,30 @@ def test_unauthenticated_requests_rejected(db: None) -> None:
     assert auth_client("not-a-jwt").get("/api/v1/facility").status_code == 401
 
 
+def test_logout_needs_only_the_refresh_token(tenant: Tenant) -> None:
+    """Sign-out must work after the access token expired (no renewal = no rotation race)."""
+    refresh = tenant.owner_tokens["refresh"]
+    out = APIClient().post("/api/v1/auth/logout", {"refresh": refresh}, format="json")
+    assert out.status_code == 204
+    reused = APIClient().post("/api/v1/auth/refresh", {"refresh": refresh}, format="json")
+    assert reused.status_code == 401
+    entry = AuditLog.objects.filter(action="auth.logout").get()
+    assert str(entry.actor_user_id) == tenant.owner_tokens["user_id"]
+    assert str(entry.facility_id) == tenant.owner_tokens["facility_id"]
+    # Idempotent: an already-revoked or garbage token is still a 204.
+    again = APIClient().post("/api/v1/auth/logout", {"refresh": refresh}, format="json")
+    assert again.status_code == 204
+    junk = APIClient().post("/api/v1/auth/logout", {"refresh": "junk"}, format="json")
+    assert junk.status_code == 204
+
+
+def test_worker_logout_records_the_device(tenant: Tenant) -> None:
+    refresh = tenant.worker_login().json()["refresh"]
+    APIClient().post("/api/v1/auth/logout", {"refresh": refresh}, format="json")
+    entry = AuditLog.objects.filter(action="auth.logout").get()
+    assert str(entry.actor_device_id) == tenant.device_id
+
+
 def test_refresh_and_logout(tenant: Tenant) -> None:
     refresh = tenant.owner_tokens["refresh"]
     rotated = APIClient().post("/api/v1/auth/refresh", {"refresh": refresh}, format="json")

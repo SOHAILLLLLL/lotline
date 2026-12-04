@@ -25,6 +25,11 @@ export default tseslint.config(
     },
     rules: {
       "@typescript-eslint/no-explicit-any": "error",
+      // `const { code: _code, ...rest } = values` is how we omit a field.
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        { ignoreRestSiblings: true, varsIgnorePattern: "^_" },
+      ],
       "@typescript-eslint/ban-ts-comment": [
         "error",
         { "ts-ignore": true, "ts-expect-error": "allow-with-description" },
@@ -32,7 +37,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["apps/mobile/**/*.{ts,tsx}"],
+    files: ["apps/mobile/**/*.{ts,tsx}", "apps/web/**/*.{ts,tsx}"],
     plugins: { "react-hooks": reactHooks, i18next },
     rules: {
       ...reactHooks.configs.recommended.rules,
@@ -50,7 +55,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["apps/mobile/test/**", "apps/mobile/jest.setup.ts"],
+    files: ["apps/mobile/test/**", "apps/mobile/jest.setup.ts", "apps/web/test/**"],
     languageOptions: { globals: globals.jest },
     rules: {
       "i18next/no-literal-string": "off",

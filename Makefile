@@ -2,7 +2,7 @@
 API := services/api
 UV := cd $(API) && uv run
 
-.PHONY: help setup db-up api-dev mobile mobile-bundle test test-api test-ts lint typecheck schema check
+.PHONY: help setup db-up api-dev web mobile mobile-bundle test test-api test-ts lint typecheck schema check
 
 help: ## List commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -21,6 +21,9 @@ api-dev: ## Run migrations and the API dev server on :8000
 test-api: ## Backend tests with coverage gates (needs Postgres)
 	$(UV) pytest --cov
 	$(UV) coverage report --include="traceability/domain/*,common/*" --fail-under=90
+
+web: ## Run the dashboard on http://localhost:5173 (proxies /api to :8000)
+	cd apps/web && pnpm dev
 
 mobile: ## Run the Expo dev server (needs a dev build on a device/emulator)
 	cd apps/mobile && pnpm start

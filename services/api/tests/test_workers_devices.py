@@ -97,6 +97,13 @@ def test_revoked_device_blocks_tokens_and_login(tenant: Tenant) -> None:
     assert tenant.worker_login().status_code == 401
 
 
+def test_member_contact_fields_can_be_null(tenant: Tenant) -> None:
+    """The OpenAPI contract marks these nullable; the payload must match it."""
+    members = {m["full_name"]: m for m in tenant.owner.get("/api/v1/users").json()}
+    assert members["Luis Ramos"]["email"] is None
+    assert members["Rosa Diaz"]["phone"] is None
+
+
 def test_device_list_hides_secret(tenant: Tenant) -> None:
     devices = tenant.owner.get("/api/v1/devices").json()
     assert devices[0]["short_code"]

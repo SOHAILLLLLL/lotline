@@ -35,6 +35,10 @@ paths:
   /api/v1/auth/logout:
     post:
       operationId: auth_logout_create
+      description: |-
+        Revoke a refresh token. Needs only the refresh token itself, never an access token:
+        holding it is the authority to revoke it, and this keeps sign-out working after the
+        access token has expired (otherwise a renewal would rotate the token being revoked).
       tags:
       - auth
       requestBody:
@@ -50,7 +54,7 @@ paths:
               $ref: '#/components/schemas/LogoutRequest'
         required: true
       security:
-      - jwtAuth: []
+      - {}
       responses:
         '204':
           description: No response body
@@ -620,10 +624,12 @@ components:
         phone:
           type: string
           readOnly: true
+          nullable: true
         email:
           type: string
           format: email
           readOnly: true
+          nullable: true
         role:
           allOf:
           - $ref: '#/components/schemas/RoleEnum'
@@ -683,10 +689,12 @@ components:
         phone:
           type: string
           readOnly: true
+          nullable: true
         email:
           type: string
           format: email
           readOnly: true
+          nullable: true
         role:
           allOf:
           - $ref: '#/components/schemas/RoleEnum'

@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Same brand and contrast rules as the dock app (theme/tokens.ts there). */
+@theme {
+  --color-ink: #0b0b0b;
+  --color-muted: #3a3f47;
+  --color-line: #5a6270;
+  --color-surface: #f1f3f6;
+  --color-primary: #0b3d91;
+  --color-primary-dark: #082c6b;
+  --color-success: #0a5c2b;
+  --color-danger: #8b0000;
+  --color-warning: #ffd23f;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  color: var(--color-ink);
+  background: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}

@@ -1,3 +1,4 @@
+import uuid
 from typing import cast
 
 from django.db.models import QuerySet
@@ -119,26 +120,36 @@ class DeviceRegisterView(APIView):
         return Response(DeviceRegisteredSerializer(body).data, status=status.HTTP_201_CREATED)
 
 
-class LogoutView(APIView):
+class LogoutView(_PublicAuthView):
+    """Revoke a refresh token. Needs only the refresh token itself, never an access token:
+    holding it is the authority to revoke it, and this keeps sign-out working after the
+    access token has expired (otherwise a renewal would rotate the token being revoked)."""
+
     @extend_schema(request=LogoutSerializer, responses={204: None})
     def post(self, request: Request) -> Response:
         serializer = LogoutSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         try:
             token = RefreshToken(serializer.validated_data["refresh"])
-            if str(token.get("user_id")) == str(_user(request).id):
-                token.blacklist()
         except TokenError:
-            pass  # Already invalid: logging out is idempotent.
-        ctx = tenant_context(request)
+            return Response(status=status.HTTP_204_NO_CONTENT)  # already invalid: idempotent
+        token.blacklist()
         audit.record(
             "auth.logout",
             request=request,
-            actor_user_id=_user(request).id,
-            actor_device_id=ctx.device.id if ctx.device else None,
-            facility_id=ctx.facility.id,
+            actor_user_id=_uuid_claim(token, "user_id"),
+            actor_device_id=_uuid_claim(token, "did"),
+            facility_id=_uuid_claim(token, "fid"),
         )
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+def _uuid_claim(token: RefreshToken, claim: str) -> uuid.UUID | None:
+    value = token.get(claim)
+    try:
+        return uuid.UUID(str(value)) if value else None
+    except ValueError:
+        return None
 
 
 class MemberListCreateView(mixins.ListModelMixin, FacilityScopedAPIView[UserFacilityRole]):

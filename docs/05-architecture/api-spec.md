@@ -25,7 +25,7 @@ Token claims: `fid` (facility), `did` (device, required for dock workers), `role
 | POST | `/auth/device/register` | owner/manager (on the device) | `{label, platform, app_version?}` → `device_id`, `short_code`, `device_secret` (**shown once**; store in secure storage). Invite-code registration: later |
 | POST | `/auth/worker/login` | registered device | `{device_id, device_secret, phone, pin}` → tokens bound to the device. 5 wrong PINs → `403 pin_locked` for 5 min (`details.retry_after_seconds`) |
 | POST | `/auth/refresh` | any | refresh token |
-| POST | `/auth/logout` | any | revoke |
+| POST | `/auth/logout` | public (refresh token in body) | Revoke that refresh token (204, idempotent). No access token needed, so sign-out works after it expired |
 
 ## Facility & admin
 | Method | Path | Role |
@@ -36,7 +36,7 @@ Token claims: `fid` (facility), `did` (device, required for dock workers), `role
 | POST | `/users/{user_id}/reset-pin` `{pin?}` → `{initial_pin}`; clears lockout | owner/manager |
 | GET | `/devices` · POST `/devices/{device_id}/revoke` | owner/manager |
 
-Objects from another facility return **404**, never 403 (no existence leak).
+Objects from another facility return **404**, never 403 (no existence leak). In member objects, `phone` and `email` can be `null` (workers have no email; managers may have no phone).
 
 ## Reference data
 | Method | Path | Notes |

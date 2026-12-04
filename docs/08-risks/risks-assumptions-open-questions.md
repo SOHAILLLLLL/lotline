@@ -22,6 +22,7 @@
 | Q-14 | Encrypt the device SQLite (SQLCipher) or rely on OS encryption? | Lost-device risk vs complexity | M2 | Tech lead | Open |
 | Q-15 | LLM provider for fallback OCR; DPA, no-training terms, cost per call | ADR-004 | FR-SCAN-04 | Tech lead | Open |
 | Q-16 | Privacy-law obligations (CCPA, state laws) for worker PII | ADR-005 | — | Founder | Open |
+| Q-18 | Move the dashboard session to an httpOnly cookie (backend-for-frontend) before general availability? Needs CSRF protection and API + dashboard on one site | Limits damage from any XSS bug (ADR-008) | GA hardening | Tech lead | Open |
 | Q-17 | Should a dock worker be able to **sign in with no signal** (offline PIN check against a hash cached on the device)? M0 needs signal to sign in; a signed-in session survives offline. Offline PIN checks weaken the lockout (it can't be enforced across devices) | Shift change inside a cooler | M2 dock UX | Founder + tech lead | Open |
 
 ## Assumptions (to validate)

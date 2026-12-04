@@ -1,21 +1,4 @@
-/** Read the API's uniform error envelope: {"error": {code, message, details}}. */
-
-export interface ApiError {
-  code: string;
-  details: Record<string, unknown>;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
-}
-
-export function readApiError(body: unknown): ApiError {
-  if (isRecord(body) && isRecord(body.error) && typeof body.error.code === "string") {
-    const details = isRecord(body.error.details) ? body.error.details : {};
-    return { code: body.error.code, details };
-  }
-  return { code: "unknown", details: {} };
-}
+export { type ApiError, readApiError } from "@lotline/contracts";
 
 /** The request never got a response: no signal, DNS failure, or our timeout fired. */
 export class NetworkError extends Error {

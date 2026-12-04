@@ -30,6 +30,11 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * @description Revoke a refresh token. Needs only the refresh token itself, never an access token:
+         *     holding it is the authority to revoke it, and this keeps sign-out working after the
+         *     access token has expired (otherwise a renewal would rotate the token being revoked).
+         */
         post: operations["auth_logout_create"];
         delete?: never;
         options?: never;
@@ -308,9 +313,9 @@ export interface components {
             /** Format: uuid */
             readonly id: string;
             readonly full_name: string;
-            readonly phone: string;
+            readonly phone: string | null;
             /** Format: email */
-            readonly email: string;
+            readonly email: string | null;
             readonly role: components["schemas"]["RoleEnum"];
             readonly is_active: boolean;
             /** Format: date-time */
@@ -330,9 +335,9 @@ export interface components {
             /** Format: uuid */
             readonly id: string;
             readonly full_name: string;
-            readonly phone: string;
+            readonly phone: string | null;
             /** Format: email */
-            readonly email: string;
+            readonly email: string | null;
             readonly role: components["schemas"]["RoleEnum"];
             readonly is_active: boolean;
             /** Format: date-time */

@@ -4,6 +4,24 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+### Added — M0-05 web dashboard (`apps/web`)
+- React 19 + Vite 8 + Tailwind 4 + TanStack Query + React Router 8 dashboard for owners and managers: sign-up (owner, company, facility with FSMA location description and FDA contact), sign-in (with warehouse choice), facility profile (owner edits; manager read-only), team (add dock workers with a one-time PIN, add managers, deactivate/reactivate, reset PIN, with confirmations), phones (list, disconnect).
+- Session (ADR-008): access token in memory, refresh token in `sessionStorage`; transparent renewal on 401 (one shared refresh + one retry); strict CSP on production builds; sign-out revokes on the server.
+- Server validation errors appear next to the right field (`fieldErrors`, now shared in `@lotline/contracts` with `readApiError`).
+- 57 Vitest tests (session, token renewal, dialog focus, every page through the real typed client) plus a Playwright run against the real API.
+
+### Changed
+- `POST /auth/logout` needs only the refresh token (no access token), so sign-out still revokes the session after the access token expired. Audit entries take the user, facility and device from the token.
+
+### Fixed
+- Dashboard: the query cache is cleared whenever the session ends (sign-out or expiry), so the next person never sees the previous user's data; a reload during a server outage no longer signs the user out; dialogs trap focus and no longer move it on re-render; reset-PIN asks for confirmation.
+- `fieldErrors` reports every item of nested lists, with its index.
+- API contract: member `phone` and `email` are nullable (the API already returned `null`; the OpenAPI schema and generated types now say so).
+- Sign-out in the dashboard no longer sends the next person back to the previous user's page.
+
+### Docs
+- `docs/07-quality/manual-test-checklist.md`; the real-phone test is MT-01.
+
 ### Added — M0-10 Expo app shell (`apps/mobile`)
 - Expo SDK 58 + Expo Router app with three screens: phone **setup** (owner/manager registers the device, then their session is discarded), worker **login** (recent workers → PIN, or number pad → PIN; FR-ADM-03 AC4) and **home** (RECEIVE/SHIP shown disabled until M2/M3, switch worker, offline banner).
 - Session service with injected dependencies. Start-up never waits for the network: the stored session shows at once and the access token renews in the background and on every return to the foreground. Refresh tokens rotate, sign-out renews first so the server-side revoke works, and the phone resets when the server revokes it. Every request times out after 8 s (a stalled connection counts as offline).

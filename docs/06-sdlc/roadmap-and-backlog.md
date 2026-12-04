@@ -17,7 +17,7 @@ Milestones are vertical slices. Durations are estimates for 1–2 engineers plus
 
 ## Backlog — M0/M1 stories
 
-**M0 status (2026-12-03):** backend foundations and the Expo app shell done; web dashboard shell pending. ✅ done · 🟡 partial · ⬜ not started.
+**M0 status (2026-12-04):** all M0 stories built; open follow-ups are Postgres RLS (ADR-006), DB-role privileges, the Docker image check and the real-phone test (MT-01). ✅ done · 🟡 partial · ⬜ not started.
 
 | ID | Story | Req | Status / notes |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Milestones are vertical slices. Durations are estimates for 1–2 engineers plus
 | M0-02 | docker-compose for local dev | — | 🟡 Postgres + API only. Redis, MinIO and the worker are added with their first feature (M2 photos, M5 exports), per Law D-3. Image build not yet verified (no Docker daemon in the build session) |
 | M0-03 | Django project + apps skeleton; settings by env; health endpoint | — | ✅ `GET /api/v1/health` |
 | M0-04 | Org/facility/user/role/device models + migrations + admin | FR-ADM-01, -04 | ✅ |
-| M0-05 | Owner auth (email+password, JWT) + facility setup API + web wizard | FR-ADM-01 | 🟡 API ✅ (signup, login, refresh/rotate, logout, facility GET/PATCH). **Web wizard ⬜** (needs `apps/web`) |
+| M0-05 | Owner auth (email+password, JWT) + facility setup API + web wizard | FR-ADM-01 | ✅ API (signup, login, refresh/rotate, logout, facility GET/PATCH) + `apps/web` dashboard: sign-up, sign-in (with warehouse choice), facility profile (owner edits, manager read-only), team (add workers/managers, one-time PIN, deactivate, reset PIN), phones (list, disconnect). Verified with 57 Vitest tests and a Playwright run against the real API |
 | M0-06 | Device registration + worker phone+PIN login (Argon2id, lockout) | FR-ADM-03 | ✅ including PIN reset, per-facility deactivation, device revoke |
 | M0-07 | Facility-scoped manager + middleware + cross-tenant tests | NFR-SEC-02, Law B-7 | ✅ app layer. Postgres RLS ⬜ (ADR-006) |
 | M0-08 | Append-only DB triggers + privileges for compliance tables | FR-COR-01 AC1, ADR-005 | 🟡 trigger helper + `audit_log` enforced and tested. Applied to CTE tables when they arrive (M2). DB-role privileges ⬜ (infra) |

@@ -12,3 +12,4 @@ Create a new ADR (next number) for any choice between real alternatives (Law A-6
 | [ADR-005](ADR-005-append-only-compliance-records.md) | Append-only compliance records with DB enforcement | Accepted |
 | ADR-006 | Tenancy enforcement: ORM manager + Postgres RLS | To write. The app layer exists since M0 (`FacilityOwnedModel`, `FacilityScopedAPIView`, token-derived facility); RLS is pending |
 | ADR-007 | Hosting provider choice (Q-12) | To write in Phase 2 |
+| [ADR-008](ADR-008-web-session-storage.md) | Dashboard session: access token in memory, refresh token in sessionStorage, strict CSP | Accepted |

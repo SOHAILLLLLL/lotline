@@ -107,8 +107,9 @@ class MemberSerializer(serializers.ModelSerializer[UserFacilityRole]):
 
     id = serializers.UUIDField(source="user.id", read_only=True)
     full_name = serializers.CharField(source="user.full_name", read_only=True)
-    phone = serializers.CharField(source="user.phone", read_only=True)
-    email = serializers.EmailField(source="user.email", read_only=True)
+    # Workers have no email and managers may have no phone: both can be null.
+    phone = serializers.CharField(source="user.phone", read_only=True, allow_null=True)
+    email = serializers.EmailField(source="user.email", read_only=True, allow_null=True)
 
     class Meta:
         model = UserFacilityRole
