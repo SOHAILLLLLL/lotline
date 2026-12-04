@@ -29,6 +29,9 @@ EXPO_OFFLINE=1 npx expo export --platform android        # proves the Metro bund
 ```
 `EXPO_OFFLINE=1` stops the Expo CLI from calling api.expo.dev (blocked in some sandboxes). Use `npx expo install <pkg>` to add packages so versions match the SDK.
 
+## Real-device testing
+Not done yet. The step-by-step checks (gloves, cold, offline, screen reader) are in [`docs/07-quality/manual-test-checklist.md`](../../docs/07-quality/manual-test-checklist.md) as **MT-01**.
+
 ## Session model (FR-ADM-03)
 1. An owner or manager signs in once on the phone. LotLine registers the device and keeps the device secret in the keystore. The owner's tokens are thrown away immediately.
 2. Dock workers sign in with phone + PIN. Returning workers tap their name (2 taps + PIN to switch).

@@ -25,7 +25,7 @@
 **UX (for UI stories)**
 - [ ] Touch targets, contrast and feedback rules (Laws C-3..C-6) checked
 - [ ] Strings externalized (i18n)
-- [ ] Verified on a real or emulated device with `run` (screenshot attached)
+- [ ] Verified on a real or emulated device with `run` (screenshot attached), or a manual check added to `docs/07-quality/manual-test-checklist.md` when no device is available
 
 **Docs & delivery**
 - [ ] Docs updated (PRD/API/data model/ADR/CHANGELOG as relevant)
